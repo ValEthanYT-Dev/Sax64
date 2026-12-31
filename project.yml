@@ -1,0 +1,51 @@
+name: Sax64
+options:
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "2"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""          # votre Team ID, ou à choisir dans Xcode
+    CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+    CLANG_ENABLE_OBJC_ARC: YES
+targets:
+  Sax64:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.sax64
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Sax64.entitlements
+    dependencies:
+      - target: Sax64AUv3
+        embed: true
+      - sdk: AVFoundation.framework
+      - sdk: AudioToolbox.framework
+  Sax64AUv3:
+    type: app-extension
+    platform: iOS
+    sources: [AUv3, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.sax64.auv3
+        INFOPLIST_FILE: AUv3/Info.plist
+        CODE_SIGN_ENTITLEMENTS: AUv3/Sax64AUv3.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: AUv3/Sax64AUv3-Bridging-Header.h
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: AVFoundation.framework
+      - sdk: AudioToolbox.framework
+      - sdk: CoreAudioKit.framework
+schemes:
+  Sax64:
+    build:
+      targets:
+        Sax64: all
